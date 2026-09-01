@@ -25,6 +25,17 @@ equalizer in the OSS output plugin) plus the libglib1.2/libgtk1.2
 runtime and -dev packages it needs, OSSv4, all rebuilt for the modern
 toolchain (gcc 14, binutils 2.34+, debhelper 13).
 
+Note: dmms is built against GTK+1.2/GLib 1.2, which Debian dropped from
+its repositories (trixie or otherwise) years ago. Every other runtime
+dependency of the xmms package comes straight from Debian's regular
+archive; only libglib1.2 and libgtk1.2 don't, which is why they're
+bundled above (and on the GitHub Releases page below) instead of being
+installable via a plain `apt install xmms`.
+
+Pre-built .deb packages (including the libglib1.2/libgtk1.2/libgtk1.2-common
+runtime packages needed alongside them) are also published per-release on
+GitHub: https://github.com/rafael2k/dmms/releases
+
 Building from source: you need libglib1.2-dev and libgtk1.2-dev
 (available from the repo above), then:
 
