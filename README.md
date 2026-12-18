@@ -59,7 +59,7 @@ Cheers to Bodão.
 
 ---
 
-## OLD XMMS README FOLLOWS
+## GOOD OLD XMMS README FOLLOWS
 
 # XMMS - X Multimedia System (C) 1997-2004
 
