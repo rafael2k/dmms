@@ -1,0 +1,101 @@
+name: Debian and Ubuntu packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    name: ${{ matrix.target }} amd64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: debian-13
+            image: debian:trixie
+          - target: ubuntu-24.04
+            image: ubuntu:24.04
+          - target: ubuntu-26.04
+            image: ubuntu:26.04
+    container: ${{ matrix.image }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Install build and test tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential ca-certificates fakeroot git pkg-config \
+            python3 xauth xfonts-base xvfb
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: dmms
+          persist-credentials: false
+
+      - name: Fetch the GLib and GTK+ forks
+        run: |
+          # Archive each commit so the old Makefiles see consistent timestamps.
+          fetch_source() {
+            local repo=$1 commit=$2
+            git init -q --bare "$repo.git"
+            git -C "$repo.git" fetch --no-tags --depth=1 "https://github.com/rafael2k/$repo.git" "$commit"
+            mkdir "$repo"
+            git -C "$repo.git" archive "$commit" | tar -xf - -C "$repo"
+          }
+          fetch_source glib1.2 c74ba256f0d57c61aaebd2a4e09481dfb64de455
+          fetch_source gtk1.2 41ad491625937892a0fac014b9172d36539c5913
+
+      - name: Build and test GLib 1.2
+        run: |
+          apt-get build-dep -y --no-install-recommends ./glib1.2
+          (cd glib1.2 && dpkg-buildpackage -us -uc -b)
+          make -C glib1.2 check
+          apt-get install -y ./libglib1.2_*.deb ./libglib1.2-dev_*.deb
+
+      - name: Build GTK+ 1.2 against the new GLib
+        run: |
+          apt-get build-dep -y --no-install-recommends ./gtk1.2
+          (cd gtk1.2 && dpkg-buildpackage -us -uc -b)
+          apt-get install -y ./libgtk1.2_*.deb ./libgtk1.2-common_*.deb ./libgtk1.2-dev_*.deb
+
+      - name: Build and install XMMS
+        run: |
+          apt-get build-dep -y --no-install-recommends ./dmms
+          (cd dmms && dpkg-buildpackage -us -uc -b)
+          apt-get install -y ./xmms_*.deb
+
+      - name: Check installed plugins, translations and WAV playback
+        run: xvfb-run -a python3 dmms/.github/scripts/test-playback.py
+
+      - name: Check the GNU source distribution
+        if: matrix.target == 'debian-13'
+        working-directory: dmms
+        run: |
+          ./configure
+          make -j2 distcheck
+          mkdir -p ../packages
+          cp xmms-*.tar.gz ../packages/
+
+      - name: Collect runtime and development packages
+        run: |
+          mkdir -p packages
+          cp libglib1.2{,-dev}_*.deb libgtk1.2{,-common,-dev}_*.deb xmms_*.deb packages/
+          cd packages
+          sha256sum * > SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xmms-${{ matrix.target }}-amd64
+          path: packages/
+          if-no-files-found: error

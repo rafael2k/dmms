@@ -40,6 +40,14 @@ Pre-built .deb packages (including the libglib1.2/libgtk1.2/libgtk1.2-common
 runtime packages needed alongside them) are also published per-release on
 GitHub: https://github.com/rafael2k/dmms/releases
 
+The CI builds amd64 packages for Debian 13 and Ubuntu 24.04 and 26.04.
+Each job builds the GLib 1.2 and GTK+ 1.2 forks before XMMS, then checks
+plugin loading and WAV playback under Xvfb. Download the artifact for your
+distribution from a successful run. It includes the runtime and development
+packages and SHA256SUMS.
+
+https://github.com/rafael2k/dmms/actions/workflows/packages.yml
+
 ## Building from source
 
 On Debian, install libglib1.2-dev and libgtk1.2-dev from the repository
