@@ -30,6 +30,8 @@ jobs:
     env:
       DEBIAN_FRONTEND: noninteractive
       LC_ALL: C.UTF-8
+      # GTK+ 1.2 declares true and false as enum constants, reserved in C23.
+      CC: gcc -std=gnu17
     steps:
       - name: Install build and test tools
         run: |
