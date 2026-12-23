@@ -16,8 +16,9 @@ LT_INIT
 AC_C_BIGENDIAN
 XMMS_AS_NOEXECSTACK
 
-dnl The GTK+ 1.2 headers rely on GNU extern inline semantics.
-AS_IF([test "x$GCC" = xyes], [AM_CFLAGS="-fgnu89-inline"])
+dnl XMMS uses GTK+ 1.2 callbacks with unspecified arguments. In C23, ()
+dnl means no arguments. The GTK+ headers also rely on GNU extern inline.
+AS_IF([test "x$GCC" = xyes], [AM_CFLAGS="-std=gnu17 -fgnu89-inline"])
 AC_SUBST([AM_CFLAGS])
 
 PKG_PROG_PKG_CONFIG
