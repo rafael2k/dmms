@@ -45,6 +45,7 @@
 #include <xmms/plugin.h>
 
 #include "FLAC/format.h"
+#include "share/compat.h"
 #include "configure.h"
 #include "locale_hack.h"
 

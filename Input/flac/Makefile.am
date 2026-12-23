@@ -6,9 +6,9 @@ endif
 
 libdir = $(plugindir)/$(INPUT_PLUGIN_DIR)
 
-INCLUDES = @GTK_CFLAGS@ -I$(top_builddir)/intl -I$(top_srcdir) -Isrc
+AM_CPPFLAGS = @GTK_CFLAGS@ -I$(top_srcdir) -I$(srcdir)/src
 libflac_la_LDFLAGS = @PLUGIN_LDFLAGS@
-libflac_la_LIBADD = @GTK_LIBS@ @PTHREAD_LIBS@ @FLAC_LIBS@
+libflac_la_LIBADD = @GTK_LIBS@ @FLAC_LIBS@
 
 libflac_la_SOURCES = \
 plugin.c plugin.h \
@@ -27,3 +27,7 @@ src/share/replaygain_synthesis.c \
 src/share/grabbag/replaygain.c \
 src/share/grabbag/file.c \
 src/share/grabbag/snprintf.c
+
+noinst_HEADERS = $(wildcard $(srcdir)/src/plugin_common/*.h) \
+    $(wildcard $(srcdir)/src/share/*.h) $(wildcard $(srcdir)/src/share/grabbag/*.h) \
+    locale_hack.h

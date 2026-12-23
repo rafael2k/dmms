@@ -31,3 +31,7 @@ MSGID_BUGS_ADDRESS = http://bugs.xmms.org
 # This is the list of locale categories, beyond LC_MESSAGES, for which the
 # message catalogs shall be used.  It is usually empty.
 EXTRA_LOCALE_CATEGORIES =
+
+# Updating translations is an explicit maintainer operation (make update-po).
+PO_DEPENDS_ON_POT = no
+DIST_DEPENDS_ON_UPDATE_PO = no

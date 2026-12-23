@@ -1,37 +1,15 @@
-dnl XMMS_FUNC_POSIX(FUNCTION... [, ACTION-IF-FOUND [, ACTION-IF-NOT-FOUND]])
-dnl Test for functions in posix libraries, and define POSIX_LIBS
-AC_DEFUN([XMMS_FUNC_POSIX],
-[dnl
-    xmms_posix4=no
-    xmms_rt=no
-    for xmms_func in $1
-    do
-        xmms_have_func=no
-        AC_CHECK_FUNC($xmms_func,xmms_have_func=yes,[
-            dnl try in libposix4 if not found in current LIBS
-            AC_CHECK_LIB(posix4,$xmms_func,[xmms_have_func=yes xmms_posix4=yes],[
-                dnl try in librt, if not found so far
-                AC_CHECK_LIB(rt,$xmms_func,[xmms_have_func=yes xmms_rt=yes])
-            ])
+dnl XMMS_PLUGIN(option, pkg-config prefix, modules, description)
+AC_DEFUN([XMMS_PLUGIN], [
+    AC_ARG_ENABLE([$1], AS_HELP_STRING([--disable-$1], [disable $4 plugin]),
+        [], [enable_$1=auto])
+    have_$1=no
+    AS_IF([test "x$enable_$1" != xno], [
+        PKG_CHECK_MODULES([$2], [$3], [have_$1=yes], [
+            AS_IF([test "x$enable_$1" = xyes],
+                [AC_MSG_ERROR([Cannot build $4 plugin: $$2_PKG_ERRORS])])
         ])
-        if test $xmms_have_func = yes; then
-            changequote(, )dnl
-            xmms_tr_func=HAVE_`echo $xmms_func | tr 'abcdefghijklmnopqrstuvwxyz' 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`
-            changequote([, ])dnl
-            AC_DEFINE_UNQUOTED($xmms_tr_func)
-            ifelse([$2], , :, [$2])
-        else
-            ifelse([$3], , :, [$3])
-        fi
-    done
-    POSIX_LIBS=
-    if test $xmms_posix4 = yes; then
-        POSIX_LIBS=-lposix4
-    fi
-    if test $xmms_rt = yes; then
-        POSIX_LIBS="$POSIX_LIBS -lrt"
-    fi
-    AC_SUBST(POSIX_LIBS)
+    ])
+    AM_CONDITIONAL([HAVE_]m4_toupper([$1]), [test "x$have_$1" = xyes])
 ])
 
 dnl Checks whether the stack can be marked nonexecutable by passing an option
@@ -45,7 +23,7 @@ void foo() {}
 EOF
   if AC_TRY_COMMAND([${CC} $CFLAGS $CPPFLAGS
                      -S -o conftest.s conftest.c >/dev/null]) \
-     && grep .note.GNU-stack conftest.s 2>/dev/null \
+     && grep -q .note.GNU-stack conftest.s 2>/dev/null \
      && AC_TRY_COMMAND([${CC} $CFLAGS $CPPFLAGS -Wa,--noexecstack
                        -c -o conftest.o conftest.s >/dev/null])
   then

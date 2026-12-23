@@ -1,12 +1,12 @@
 if HAVE_OPENGL
 
 oglspectrumltlibs = libogl_spectrum.la
-oglspectrumsources = opengl_spectrum.c opengl_spectrum.h configure.c 
+oglspectrumsources = opengl_spectrum.c opengl_spectrum.h configure.c
 
 else
 
-oglspectrumltlibs = 
-oglspectrumsources = 
+oglspectrumltlibs =
+oglspectrumsources =
 
 endif
 
@@ -20,4 +20,4 @@ libogl_spectrum_la_LDFLAGS = @PLUGIN_LDFLAGS@
 libogl_spectrum_la_LIBADD = @GTK_LIBS@ @OPENGL_LIBS@
 
 libogl_spectrum_la_SOURCES = $(oglspectrumsources)
-INCLUDES = @GTK_CFLAGS@ @XMMS_DEFINES@ -I$(top_builddir)/intl -I$(top_srcdir)
+AM_CPPFLAGS = @GTK_CFLAGS@ @OPENGL_CFLAGS@ @XMMS_DEFINES@ -I$(top_srcdir)

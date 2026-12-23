@@ -1,3 +1,12 @@
+xmms (1.2.11-7) unstable; urgency=medium
+
+  * Modernize GNU Autotools and configure the player and libxmms together.
+  * Detect optional plugins with pkg-config and support out-of-tree builds.
+  * Use debhelper 13 and the distribution's compiler and linker flags.
+  * Add build checks and keep the existing plugin paths and libxmms ABI.
+
+ -- Rafael Diniz <rafael@riseup.net>  Wed, 23 Dec 2026 00:01:33 +0000
+
 xmms (1.2.11-6) unstable; urgency=low
 
   * New Analog VU meter visualization plugin (GTK+1.2 port of

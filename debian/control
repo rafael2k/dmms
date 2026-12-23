@@ -1,13 +1,29 @@
 Source: xmms
 Section: sound
-Priority: extra
+Priority: optional
 Maintainer: Knut Auvor Grythe <xmms@auvor.no>
-Build-Depends: debhelper (>= 7), autotools-dev, automake, libtool, gettext, libasound2-dev, libaudiofile-dev, libflac-dev, libfaad-dev, libgl1-mesa-dev, libglib1.2-dev, libgtk1.2-dev, libice-dev, libogg-dev, libpng-dev, libsm-dev, libvorbis-dev, libxxf86vm-dev, libssl-dev, build-essential, make
+Build-Depends: debhelper-compat (= 13),
+               gettext,
+               pkgconf,
+               libasound2-dev,
+               libfaad-dev,
+               libflac-dev,
+               libgl-dev,
+               libglib1.2-dev,
+               libgtk1.2-dev,
+               libice-dev,
+               libogg-dev,
+               libpng-dev,
+               libsm-dev,
+               libvorbis-dev,
+               libxxf86vm-dev,
+               zlib1g-dev
+Rules-Requires-Root: no
 Standards-Version: 3.7.3
 Homepage: http://xmms.org/
 
 Package: xmms
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: The X Multimedia System
- XMMS, built from unmodified source.
+Description: extensible audio player based on GTK+ 1.2
+ DMMS is a maintained fork of the GTK+ 1.2 XMMS audio player.

@@ -1,4 +1,4 @@
-.TH XMMS 1 "17 March 2004" "Version @VERSION@" "XMMS Manual Pages"
+.TH XMMS 1 "17 March 2004" "Version %VERSION%" "XMMS Manual Pages"
 .SH NAME
 XMMS \- an audio player for X.
 .SH SYNOPSIS
@@ -79,7 +79,7 @@ Close remote session.
 XMMS supports WinAmp style skins.  Skins may be stored in either
 archived (\fI.zip\fP, \fI.wsz\fP, \fI.tgz\fP, \fI.tar.gz\fP, 
 or \fI.tar.bz2\fP) or unarchived format.  XMMS looks for skinfiles in
-@datadir@/xmms/Skins, ~/.xmms/Skins, and locations specified by the
+%datadir%/xmms/Skins, ~/.xmms/Skins, and locations specified by the
 \fBSKINSDIR\fP variable.
 .SH KEYBINDINGS
 Global keybindings for XMMS:
@@ -218,7 +218,7 @@ color and fonts sizes can be set here.
 ~/.xmms/menurc 
 Users set of keybindings.
 .TP
-~/.xmms/Skins, @datadir@/xmms/Skins
+~/.xmms/Skins, %datadir%/xmms/Skins
 Default locations where XMMS should look for skinfiles.
 .TP
 ~/.xmms/Plugins

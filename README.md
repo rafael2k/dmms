@@ -40,18 +40,40 @@ Pre-built .deb packages (including the libglib1.2/libgtk1.2/libgtk1.2-common
 runtime packages needed alongside them) are also published per-release on
 GitHub: https://github.com/rafael2k/dmms/releases
 
-Building from source: you need libglib1.2-dev and libgtk1.2-dev
-(available from the repo above), then:
+## Building from source
+
+On Debian, install libglib1.2-dev and libgtk1.2-dev from the repository
+above. For the full set of build dependencies, see `debian/control`.
+With that repository enabled, you can build the Debian packages from a
+clean checkout with
 
 ```sh
-CFLAGS="-g -O1 -fgnu89-inline -Wno-implicit-function-declaration \
--Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-int" \
-LDFLAGS="-Wl,--allow-shlib-undefined" ./configure && make
+sudo apt install build-essential devscripts
+sudo apt build-dep .
+debuild -us -uc -b
 ```
 
-(`-O1` avoids a gcc-14 ICE in audio.c with the -O2/-ffast-math combo;
-`--allow-shlib-undefined` is needed because the 2006-era libgdk has no
-DT_NEEDED entries for X11 libs.)
+For a direct GNU Autotools build from Git, install Autoconf, Automake
+1.16 or newer, Libtool, pkg-config, gettext and autopoint. From the
+checkout root, run
+
+```sh
+autoreconf -fi
+mkdir -p build
+cd build
+../configure --prefix=/usr/local
+make -j"$(nproc)"
+make check
+```
+
+Release tarballs include configure, so skip the autoreconf step there.
+Use `make install` to install, or `make DESTDIR="$PWD/stage" install` to
+inspect the files locally. Run `make distcheck` to test a release tarball.
+
+Configure detects optional plugin libraries through pkg-config. For
+example, `--enable-flac` requires FLAC support and `--disable-flac` skips it.
+See `../configure --help` for the other options. The Debian build keeps
+plugins in `/usr/lib/xmms` for compatibility with existing installations.
 
 Keep on rock'in in a free world!!! ;-P
 
